@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Skandersim</title>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a href="#hero" class="logo">SK</a>
+            <nav aria-label="Основная навигация">
+                <ul>
+                    <li><a href="#hero" class="active">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#stack">Стек</a></li>
+                    <li><a href="#projects">Проекты</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <div class="language">
+                    <button type="button" class="language-button" data-language="ru">ru</button>
+                    <button type="button" class="language-button" data-language="en">en</button>
+                </div>
+                <div class="theme">
+                    <button class="theme-btn" id="themeToggle" title="Тёмная / светлая тема"
+                        aria-label="Переключить тему">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6a8.7 8.7 0 1 0 11.5 11.5Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-text">
+                        <p>Веб-разработчик • создаю сайты</p>
+                        <h1>Создаю сайты. Продумываю каждую деталь.</h1>
+                        <p>Интерфейсы, логика и внимание к мелочам.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary">Смотреть проекты →</button>
+                        <button class="btn btn-ghost">Связаться</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-visual__scene">
+                        <div class="hero-visual__page" aria-hidden="true">
+                            <span class="hero-visual__topline"></span>
+                            <span class="hero-visual__image"></span>
+                            <span class="hero-visual__text"></span>
+                            <span class="hero-visual__action"></span>
+                        </div>
+
+                        <button type="button" class="hero-visual__tag" data-layer="structure">
+                            01 / Структура
+                        </button>
+
+                        <button type="button" class="hero-visual__tag" data-layer="style">
+                            02 / Визуал
+                        </button>
+
+                        <button type="button" class="hero-visual__tag" data-layer="interaction">
+                            03 / Взаимодействие
+                        </button>
+                    </div>
+
+                    <div class="hero-visual__info">
+                        <p class="hero-visual__info-title">Выбери слой</p>
+                        <p class="hero-visual__info-text">
+                            Посмотри, из чего складывается интерфейс.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-me">
+                    <div class="section-head">
+                        <p class="section-title">обо мне</p>
+                        <h2>Обо мне</h2>
+                    </div>
+                    <p>Я изучаю веб-разработку и создаю собственные проекты.
+                        Сейчас осваиваю вёрстку, создание интерфейсов, фреймворки и бэкенд.
+                        Мне интересно понимать веб-продукт целиком — от внешнего вида до логики,
+                        которая стоит за ним. Пока я практикуюсь на учебных проектах и хочу
+                        постепенно перейти к сайтам и приложениям для реальных задач.
+                    </p>
+                </div>
+                <div class="about-visual">
+                    <div class="journey">
+
+                        <div class="journey__steps" role="group" aria-label="Этапы моего пути">
+                            <button class="journey__step is-active" type="button" data-stage="now" aria-pressed="true"
+                                aria-controls="journey-message">
+                                <span class="journey__dot" aria-hidden="true"></span>
+                                <span class="journey__label">Сейчас</span>
+                            </button>
+
+                            <button class="journey__step" type="button" data-stage="practice" aria-pressed="false"
+                                aria-controls="journey-message">
+                                <span class="journey__dot" aria-hidden="true"></span>
+                                <span class="journey__label">Практика</span>
+                            </button>
+
+                            <button class="journey__step" type="button" data-stage="future" aria-pressed="false"
+                                aria-controls="journey-message">
+                                <span class="journey__dot" aria-hidden="true"></span>
+                                <span class="journey__label">В перспективе</span>
+                            </button>
+                        </div>
+
+                        <div class="journey__message" id="journey-message" aria-live="polite">
+                            <h3 class="journey__title">Сейчас</h3>
+                            <p class="journey__text">
+                                Сейчас я собираю базу веб-разработки: изучаю вёрстку и создание
+                                интерфейсов, пробую фреймворки и знакомлюсь с бэкендом. Знания
+                                закрепляю на учебных проектах — мне интересно не просто оформить
+                                страницу, а понять, как её внешний вид связан с логикой. Следующий
+                                шаг для меня — применять знания в проектах для реальных людей.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-cards">
+                <div class="about-card">
+                    <h3 class="about-card__title">Как я думаю?</h3>
+                    <p class="about-card__text">
+                        Перед тем как писать код, я стараюсь разложить задачу на последовательные шаги: понять, что
+                        должно происходить, какие данные нужно обработать и как части решения связаны между собой. Если
+                        чего-то не знаю, сначала разбираюсь в нужной информации, а затем реализую решение в коде.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3 class="about-card__title">Что мне интересно?</h3>
+                    <p class="about-card__text">
+                        Меня привлекают выразительные дизайны, анимация и интерактивные элементы — когда интерфейс не
+                        просто выглядит интересно, но и реагирует на действия пользователя. Ещё мне интересно, как
+                        видимая часть сайта связана с серверной частью, где обрабатываются данные. и связывать его с
+                        интерфейсом, чтобы понимать, как визуальная часть взаимодействует с
+                        логикой сайта.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3 class="about-card__title">Что для меня важно?</h3>
+                    <p class="about-card__text">
+                        Мне важно понимать, как устроен сайт целиком: что человек видит на экране, что происходит после
+                        его действий и как разные части сайта связаны между собой. Хочу писать понятный код и создавать
+                        сайты, которые нравятся мне самому и которыми удобно пользоваться.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
