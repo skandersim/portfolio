@@ -1,84 +1,109 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Портфолио | Skandersim</title>
 </head>
 
 <body>
     <header>
         <div class="container nav">
-            <a href="#hero" class="logo">SK</a>
-            <nav aria-label="Основная навигация">
+            <a href="#hero" class="logo">
+                <span class="logo-mark">SK</span>
+                <span class="logo-name">skandersim</span>
+            </a>
+            <div class="navigation" aria-label="Основная навигация">
                 <ul>
-                    <li><a href="#hero" class="active">Главная</a></li>
-                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#about" class="active">Обо мне</a></li>
                     <li><a href="#stack">Стек</a></li>
                     <li><a href="#projects">Проекты</a></li>
                     <li><a href="#contacts">Контакты</a></li>
                 </ul>
-            </nav>
+            </div>
             <div class="nav-actions">
                 <div class="language">
                     <button type="button" class="language-button" data-language="ru">ru</button>
                     <button type="button" class="language-button" data-language="en">en</button>
                 </div>
-                <div class="theme">
-                    <button class="theme-btn" id="themeToggle" title="Тёмная / светлая тема"
-                        aria-label="Переключить тему">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6a8.7 8.7 0 1 0 11.5 11.5Z" />
-                        </svg>
-                    </button>
-                </div>
             </div>
         </div>
     </header>
 
-    <section id="hero">
+    <section id="hero" class="section--dark chapter">
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-copy">
                     <div class="hero-text">
-                        <p>Веб-разработчик • создаю сайты</p>
-                        <h1>Создаю сайты. Продумываю каждую деталь.</h1>
-                        <p>Интерфейсы, логика и внимание к мелочам.</p>
+                        <p class="superheading">Веб-разработка • личное портфолио</p>
+                        <h1>
+                            <span class="hero-title__line">Делаю</span>
+                            <span class="hero-title__line accent">сайты</span>
+                            <span class="hero-title__line">понятными.</span>
+                        </h1>
+                        <p class="subheading">Изучаю веб-разработку и собираю собственные проекты.
+                            Мне интересно соединять выразительный интерфейс с логикой,
+                            которая делает его полезным. Здесь — мой путь, инструменты и работа в процессе.
+                        </p>
                     </div>
                     <div class="hero-actions">
-                        <button class="btn btn-primary">Смотреть проекты →</button>
-                        <button class="btn btn-ghost">Связаться</button>
+                        <a href="#projects" class="btn btn-primary">Смотреть проекты <span>↘</span></a>
+                        <a href="#contacts" class="btn btn-ghost">Связаться <span>↘</span></a>
                     </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="hero-visual__scene">
-                        <div class="hero-visual__page" aria-hidden="true">
-                            <span class="hero-visual__topline"></span>
-                            <span class="hero-visual__image"></span>
-                            <span class="hero-visual__text"></span>
-                            <span class="hero-visual__action"></span>
-                        </div>
-
-                        <button type="button" class="hero-visual__tag" data-layer="structure">
-                            01 / Структура
-                        </button>
-
-                        <button type="button" class="hero-visual__tag" data-layer="style">
-                            02 / Визуал
-                        </button>
-
-                        <button type="button" class="hero-visual__tag" data-layer="interaction">
-                            03 / Взаимодействие
-                        </button>
+                    <div class="hero__background" aria-hidden="true"></div>
+                    <div class="hero__rear-card">
+                        <p class="hero__card-head">layout / 01 </p>
+                        <span class="rear-card__line"></span>
+                        <span class="rear-card__line"></span>
+                        <span class="rear-card__line"></span>
                     </div>
-
-                    <div class="hero-visual__info">
-                        <p class="hero-visual__info-title">Выбери слой</p>
-                        <p class="hero-visual__info-text">
-                            Посмотри, из чего складывается интерфейс.
-                        </p>
+                    <div class="front-card">
+                        <div class="card-header">
+                            <div class="card__dot">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <p>index.html</p>
+                        </div>
+                        <p class="hero__card-head" id="heroCardHead">a digital space</p>
+                        <p class="card-title" id="cardTitle">Порядок задаёт смысл.</p>
+                        <div class="front-card__line">
+                            <span class="line"></span>
+                            <span class="line line-two"></span>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="card-btn" data-value="structure">
+                                Структура
+                            </button>
+                            <button type="button" class="card-btn" data-value="visual">
+                                Визуал
+                            </button>
+                            <button type="button" class="card-btn" data-value="logic">
+                                Логика
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card__sign sign">
+                        <span>Структура</span>
+                        <p>01 — 03</p>
+                    </div>
+                    <div class="card__sign sign-two">
+                        <span aria-hidden="true">+</span>
+                    </div>
+                    <div class="card__sign sign-three">
+                        <span aria-hidden="true">+</span>
+                    </div>
+                    <div class="card__sign sign-four">
+                        <span>Логика + форма</span>
+                        <p>в процессе</p>
+                    </div>
+                    <div class="card__sign sign-five">
+                        <span>01 / 05</span>
                     </div>
                 </div>
             </div>
@@ -226,7 +251,54 @@
                 <h2>Свяжитесь со мной удобным для вас способом.</h2>
             </div>
             <div class="contacts-grid">
-                
+                <div class="contact-cards">
+                    <article class="contact-card">
+                        <div class="contact-head">
+                            <div class="card-icon">
+
+                            </div>
+                            <h3>Telegram</h3>
+                            <a class="arrow">
+
+                            </a>
+                        </div>
+                        <div class="card-info">
+                            <h4>@username</h4>
+                            <p>Удобно для коротких вопросов и обсуждений</p>
+                        </div>
+                    </article>
+                    <article class="contact-card">
+                        <div class="contact-head">
+                            <div class="card-icon">
+
+                            </div>
+                            <h3>Gmail</h3>
+                            <a class="arrow">
+
+                            </a>
+                        </div>
+                        <div class="card-info">
+                            <h4>user@gmail.com</h4>
+                            <p>Для подробных идей и предложений</p>
+                        </div>
+                    </article>
+                    <article class="contact-card">
+                        <div class="contact-head">
+                            <div class="card-icon">
+
+                            </div>
+                            <h3>GitHub</h3>
+                            <a class="arrow">
+
+                            </a>
+                        </div>
+                        <div class="card-info">
+                            <h4>github.com/username</h4>
+                            <p>Мой код проекты и эксперементы</p>
+                        </div>
+                    </article>
+                </div>
+                <div class=""></div>
             </div>
         </div>
     </section>
