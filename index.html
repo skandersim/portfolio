@@ -55,29 +55,37 @@
                 </div>
                 <div class="hero-visual">
                     <div class="hero__background" aria-hidden="true"></div>
-                    <div class="hero__rear-card">
+                    <div class="hero__rear-card" id="rearCard" data-layer="structure">
                         <p class="hero__card-head">layout / 01 </p>
-                        <span class="rear-card__line"></span>
-                        <span class="rear-card__line"></span>
-                        <span class="rear-card__line"></span>
-                    </div>
-                    <div class="front-card">
-                        <div class="card-header">
-                            <div class="card__dot">
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
-                            <p>index.html</p>
+                        <div clas="lines">
+                            <span class="rear-card__line"></span>
+                            <span class="rear-card__line"></span>
+                            <span class="rear-card__line"></span>
                         </div>
-                        <p class="hero__card-head" id="heroCardHead">a digital space</p>
-                        <p class="card-title" id="cardTitle">Порядок задаёт смысл.</p>
-                        <div class="front-card__line">
-                            <span class="line"></span>
-                            <span class="line line-two"></span>
+                    </div>
+                    <div class="front-card" id="frontCard" data-layer="structure">
+                        <div class="front-card__text">
+                            <div class="card-header">
+                                <div class="card__dot">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <p>index.html</p>
+                            </div>
+                            <p class="hero__card-head" id="heroCardHead">a digital space</p>
+                            <p class="card-title" id="cardTitle">
+                                <span>Идея</span>
+                                <span>становится</span>
+                                <span>интерфейсом.</span>
+                            </p>
+                            <div class="front-card__line">
+                                <span class="line"></span>
+                                <span class="line"></span>
+                            </div>
                         </div>
                         <div class="card-actions">
-                            <button type="button" class="card-btn" data-value="structure">
+                            <button type="button" class="card-btn active" data-value="structure">
                                 Структура
                             </button>
                             <button type="button" class="card-btn" data-value="visual">
@@ -87,23 +95,24 @@
                                 Логика
                             </button>
                         </div>
+                        <p class="hero-layer-note" id="heroLayerNote">Собираю каркас страницы: что за чем идёт и как связано.</p>
                     </div>
                     <div class="card__sign sign">
                         <span>Структура</span>
                         <p>01 — 03</p>
                     </div>
                     <div class="card__sign sign-two">
-                        <span aria-hidden="true">+</span>
+                        <p aria-hidden="true">+</p>
                     </div>
                     <div class="card__sign sign-three">
-                        <span aria-hidden="true">+</span>
+                        <p aria-hidden="true">+</p>
                     </div>
                     <div class="card__sign sign-four">
                         <span>Логика + форма</span>
                         <p>в процессе</p>
                     </div>
                     <div class="card__sign sign-five">
-                        <span>01 / 05</span>
+                        <p>01 / 05</p>
                     </div>
                 </div>
             </div>
@@ -302,6 +311,7 @@
             </div>
         </div>
     </section>
+    <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>
