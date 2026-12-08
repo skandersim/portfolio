@@ -7,7 +7,7 @@
     --dark-text: #f1f0ed; /* основной светлый текст */
     --dark-text-sub: #a5a4a1; /* вторичный текст */
     --dark-text-muted: #747370; /* приглушённые подписи */
-    --dark-border: rgba(255, 255, 255, .16); /* обычная светлая граница */
+    --dark-border: rgba(255, 255, 255, .35); /* обычная светлая граница */
     --dark-border-soft: rgba(255, 255, 255, .08); /* едва заметная граница */
     --dark-grid-line: rgba(255, 255, 255, .07); /* линии сетки на тёмном фоне */
 
@@ -72,6 +72,8 @@
 
 *, *::before, *::after {box-sizing: border-box;}
 
+html {scroll-behavior: smooth;}
+
 body {margin: 0;}
 
 section {padding: 100px 0;}
@@ -114,9 +116,11 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 
 .nav-actions, .logo {display: flex; gap: 10px; align-items: center;}
 
-.logo-mark {width: 50px; height: 50px; display: grid; place-items: center;
+.logo-mark {
+    width: 50px; height: 50px; display: grid; place-items: center;
     border: 1px solid var(--dark-border); border-radius: 5px; font-size: 1.7rem; font-weight: 400; font-family: var(--font-tech);
-    color: var(--dark-text);}
+    color: var(--dark-text);
+}
     
 .logo-name {font-size: 1.1rem; color: var(--dark-text-sub); font-family: var(--font-tech);}
 
@@ -176,7 +180,7 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
     position: absolute;
     top: 50%;
     left: 50%;
-    border: 1.5px solid rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .25);
     border-radius: 50%;
 }
 
@@ -192,4 +196,138 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
     border-style: dashed;
     opacity: .5;
     transform: translate(-50%, -50%) rotate(50deg);
+}
+
+.hero__rear-card {
+    --card-angle-rear: -15deg;
+    position: absolute;
+    top: calc(50% - 40px);
+    left: calc(50% - 60px);
+    width: 300px;
+    height: 400px;
+    padding: 25px;
+    background-color: rgba(23, 23, 23, .6);
+    border: 1px solid var(--dark-border);
+    transform: translate(-50%, -50%) rotate(var(--card-angle-rear));
+    transition: transform .5s ease;
+    translate: 0 0;
+    animation: floatRear 6s ease-in-out infinite;
+}
+
+.hero__rear-card[data-layer="visual"] {--card-angle-rear: -20deg;}
+
+.hero__rear-card[data-layer="logic"] {--card-angle-rear: -25deg;}
+
+.hero__card-head {color: var(--dark-text-sub); font-family: var(--font-tech); letter-spacing: 1px; font-size: 0.75rem; text-transform: uppercase;}
+
+.hero-layer-note {color: var(--dark-text-sub); font-family: var(--font-main); font-size: 0.9rem; letter-spacing: .03em; line-height: 1.5;}
+
+.rear-card__line {width: 70%; margin-bottom: 20px; height: 2px; background-color: var(--dark-text-muted); display: block}
+
+.rear-card__line:nth-of-type(1) { opacity: .7; margin-top: 40px;}
+.rear-card__line:nth-of-type(2) { opacity: .5; }
+.rear-card__line:nth-of-type(3) { opacity: .3; }
+
+.front-card {
+    --card-angle: 5deg;
+    position: absolute;
+    top: calc(50% - 44px);
+    left: calc(50% + 34px);
+    width: 340px;
+    height: 440px;
+    background-color: var(--dark-surface);
+    border: 1px solid var(--dark-border);
+    transform: translate(-50%, -50%) rotate(var(--card-angle));
+    transition: transform .5s ease;
+    translate: 0 0;
+    animation: floatFront 4s ease-in-out 1s infinite;
+}
+
+.front-card[data-layer="visual"] {--card-angle: 15deg;}
+
+.front-card[data-layer="logic"] {--card-angle: 0deg;}
+
+.card-header {width: 100%; background-color: var(--dark-bg); border-bottom: 1px solid var(--dark-border); padding: 10px 25px; 
+    display: flex; align-items: center; justify-content: space-between;}
+
+.card-header p, .hero__card-head {margin: 0;}
+
+.card__dot {display: flex; gap: 5px;}
+
+.dot {width: 4px; height: 4px; border-radius: 50%; background-color: var(--dark-text-muted); display: block; opacity: .8;}
+
+.card-header p {color: var(--dark-text-muted); font-family: var(--font-main); font-size: 15px;}
+
+.front-card .hero__card-head, .card-title, .front-card__line, .card-actions , .hero-layer-note {margin: 25px;}
+
+.card-title span {display: block; font-size: 2.3rem; font-family: var(--font-main); font-weight: 300; letter-spacing: -1px; line-height: 1;}
+
+.line {margin-bottom: 20px; height: 3px; background-color: var(--dark-text-muted); display: block;}
+
+.front-card__text {border-bottom: 2px solid var(--dark-border);}
+
+.line:nth-of-type(1) {width: 80%; opacity: .9;}
+.line:nth-of-type(2) {width: 65%; opacity: .6;}
+
+.card-actions { display: flex; gap: 5px}
+
+.card-btn {background-color: transparent; border: none; font-size: 0.75rem; font-family: var(--font-main); color: var(--dark-text-sub); letter-spacing: -1px;
+    text-transform: uppercase;}
+
+.card-btn.active {padding: 10px 15px; background-color: var(--dark-bg); border: 1px solid var(--dark-border); color: var(--dark-text)}
+
+.card__sign p {color: var(--dark-text-muted); font-size: 0.9rem;}
+.card__sign span {color: var(--dark-text); text-transform: uppercase; font-size: 0.8rem; font-family: var(--font-tech);}
+.card__sign {line-height: 0.5;}
+
+.card__sign.sign {position: absolute; top: 13%; left: -10%;}
+.card__sign.sign-two {position: absolute; top: 5%; right: 5%; font-weight: 700;}
+.card__sign.sign-three {position: absolute; bottom: 20%; left: 10%; font-weight: 700;}
+.card__sign.sign-four {position: absolute; bottom: 19%; right: -8%;}
+.card__sign.sign-five {position: absolute; bottom: 13%; left: -8%;}
+
+@keyframes floatRear {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -20px;
+    }
+}
+
+@keyframes floatFront {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -20px;
+    }
+}
+
+#cardTitle.is-revealing span {animation: word-up .4s ease both; animation-delay: calc(var(--word-index) * .12s);}
+
+@keyframes word-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-layer-note.is-revealing {animation: note-up .4s ease both;}
+
+@keyframes note-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
