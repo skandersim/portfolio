@@ -95,7 +95,8 @@
                                 Логика
                             </button>
                         </div>
-                        <p class="hero-layer-note" id="heroLayerNote">Собираю каркас страницы: что за чем идёт и как связано.</p>
+                        <p class="hero-layer-note" id="heroLayerNote">Собираю каркас страницы: что за чем идёт и как
+                            связано.</p>
                     </div>
                     <div class="card__sign sign">
                         <span>Структура</span>
@@ -119,86 +120,97 @@
             <p class="scroll">листайте, чтобы узнать больше<span class="scroll-arrow">↓</span></p>
         </div>
     </section>
-    <section id="about">
+
+    <section id="about" class="section--light">
         <div class="container">
             <div class="about-grid">
                 <div class="about-me">
                     <div class="section-head">
-                        <p class="section-title">обо мне</p>
-                        <h2>Обо мне</h2>
+                        <p class="section-title">01 / обо мне</p>
                     </div>
-                    <p>Я изучаю веб-разработку и создаю собственные проекты.
-                        Сейчас осваиваю вёрстку, создание интерфейсов, фреймворки и бэкенд.
-                        Мне интересно понимать веб-продукт целиком — от внешнего вида до логики,
-                        которая стоит за ним. Пока я практикуюсь на учебных проектах и хочу
-                        постепенно перейти к сайтам и приложениям для реальных задач.
+                    <h2 class="about-title">
+                        <span class="about-title__line">Любопытство</span>
+                        <span class="about-title__line">— мой главный</span>
+                        <span class="about-title__line accent">инструмент</span>
+                    </h2>
+                    <p class="about-subheading">
+                        Я изучаю веб-разработку и создаю собственные проекты. Мне интересно не только собирать внешний
+                        вид страницы, но и разбираться, что происходит после действий пользователя и как интерфейс
+                        связан с серверной частью. Перед тем как писать код, стараюсь разложить задачу на шаги; если
+                        чего-то не знаю — сначала изучаю нужную информацию, затем пробую применить её на практике. Пока
+                        мои работы в основном учебные, а следующая цель — постепенно перейти к задачам для реальных
+                        людей и первым заказам.
                     </p>
                 </div>
                 <div class="about-visual">
                     <div class="journey">
-
-                        <div class="journey__steps" role="group" aria-label="Этапы моего пути">
-                            <button class="journey__step is-active" type="button" data-stage="now" aria-pressed="true"
-                                aria-controls="journey-message">
-                                <span class="journey__dot" aria-hidden="true"></span>
-                                <span class="journey__label">Сейчас</span>
+                        <div class="journey-head">
+                            <p class="journey-head__p">мой путь</p>
+                            <p class="journey-head__p">не по шаблону</p>
+                        </div>
+                        <div class="journey-path">
+                            <button type="button" class="path-card now" aria-pressed="true" data-value="now">
+                                <span class="path-card__dot active"></span>
+                                <span class="path-card__subheading">Сейчас</span>
+                                <span class="path-card__number">01</span>
                             </button>
-
-                            <button class="journey__step" type="button" data-stage="practice" aria-pressed="false"
-                                aria-controls="journey-message">
-                                <span class="journey__dot" aria-hidden="true"></span>
-                                <span class="journey__label">Практика</span>
+                            <button type="button" class="path-card practice" aria-pressed="false" data-value="practice">
+                                <span class="path-card__dot"></span>
+                                <span class="path-card__subheading">Практика</span>
+                                <span class="path-card__number">02</span>
                             </button>
-
-                            <button class="journey__step" type="button" data-stage="future" aria-pressed="false"
-                                aria-controls="journey-message">
-                                <span class="journey__dot" aria-hidden="true"></span>
-                                <span class="journey__label">В перспективе</span>
+                            <button type="button" class="path-card perspective" aria-pressed="false"
+                                data-value="perspective">
+                                <span class="path-card__dot"></span>
+                                <span class="path-card__subheading">Дальше</span>
+                                <span class="path-card__number">03</span>
                             </button>
                         </div>
-
-                        <div class="journey__message" id="journey-message" aria-live="polite">
-                            <h3 class="journey__title">Сейчас</h3>
-                            <p class="journey__text">
-                                Сейчас я собираю базу веб-разработки: изучаю вёрстку и создание
-                                интерфейсов, пробую фреймворки и знакомлюсь с бэкендом. Знания
-                                закрепляю на учебных проектах — мне интересно не просто оформить
-                                страницу, а понять, как её внешний вид связан с логикой. Следующий
-                                шаг для меня — применять знания в проектах для реальных людей.
-                            </p>
+                        <div class="journey-description">
+                            <div class="journey-description__info">
+                                <p class="description-stage" id="descriptionStage">этап 01</p>
+                                <h3 class="description-head" id="descriptionHead">Сейчас</h3>
+                                <p class="description-subheading" id="descriptionSubheading">
+                                    Изучаю вёрстку, интерфейсы и основы серверной разработки.
+                                    Новые знания стараюсь сразу закреплять в собственных учебных проектах, чтобы
+                                    понимать не
+                                    только теорию, но и сам процесс создания сайта.
+                                </p>
+                            </div>
+                            <div class="journey-footer">
+                                <p class="journey-head__p">от идеи к решению</p>
+                                <p class="journey-head__p arrow">↗</p>
+                            </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <div class="about-cards">
-                <div class="about-card">
-                    <h3 class="about-card__title">Как я думаю?</h3>
-                    <p class="about-card__text">
-                        Перед тем как писать код, я стараюсь разложить задачу на последовательные шаги: понять, что
-                        должно происходить, какие данные нужно обработать и как части решения связаны между собой. Если
-                        чего-то не знаю, сначала разбираюсь в нужной информации, а затем реализую решение в коде.
+                <article class="about-card">
+                    <p class="about-card__superheading">A / 01</p>
+                    <h3 class="about-card__head">Как я думаю</h3>
+                    <p class="about-card__description">
+                        Сначала раскладываю задачу на шаги и продумываю, что должно происходить. Если встречаю
+                        незнакомое — изучаю нужную информацию, а потом пробую применить её в коде.
                     </p>
-                </div>
-                <div class="about-card">
-                    <h3 class="about-card__title">Что мне интересно?</h3>
-                    <p class="about-card__text">
-                        Меня привлекают выразительные дизайны, анимация и интерактивные элементы — когда интерфейс не
-                        просто выглядит интересно, но и реагирует на действия пользователя. Ещё мне интересно, как
-                        видимая часть сайта связана с серверной частью, где обрабатываются данные. и связывать его с
-                        интерфейсом, чтобы понимать, как визуальная часть взаимодействует с
-                        логикой сайта.
+                </article>
+                <article class="about-card">
+                    <p class="about-card__superheading">A / 02</p>
+                    <h3 class="about-card__head">Что мне интересно</h3>
+                    <p class="about-card__description">
+                        Выразительные дизайны, движение и интерактивные элементы. Ещё хочу глубже разобраться, как
+                        видимая часть сайта связана с серверной логикой.
                     </p>
-                </div>
-                <div class="about-card">
-                    <h3 class="about-card__title">Что для меня важно?</h3>
-                    <p class="about-card__text">
-                        Мне важно понимать, как устроен сайт целиком: что человек видит на экране, что происходит после
-                        его действий и как разные части сайта связаны между собой. Хочу писать понятный код и создавать
-                        сайты, которые нравятся мне самому и которыми удобно пользоваться.
+                </article>
+                <article class="about-card">
+                    <p class="about-card__superheading">A / 03</p>
+                    <h3 class="about-card__head">Что для меня важно</h3>
+                    <p class="about-card__description">
+                        Понимать, как устроен сайт целиком, писать читаемый код и создавать интерфейсы, которыми удобно
+                        пользоваться и которые нравятся мне самому.
                     </p>
-                </div>
+                </article>
             </div>
         </div>
     </section>
