@@ -43,7 +43,8 @@
                             <span class="hero-title__line accent">сайты</span>
                             <span class="hero-title__line">понятными.</span>
                         </h1>
-                        <p class="subheading">Изучаю веб-разработку и собираю собственные проекты.
+                        <p class="subheading">
+                            Изучаю веб-разработку и собираю собственные проекты.
                             Мне интересно соединять выразительный интерфейс с логикой,
                             которая делает его полезным. Здесь — мой путь, инструменты и работа в процессе.
                         </p>
@@ -133,7 +134,7 @@
                         <span class="about-title__line">— мой главный</span>
                         <span class="about-title__line accent">инструмент</span>
                     </h2>
-                    <p class="about-subheading">
+                    <p class="subheading">
                         Я изучаю веб-разработку и создаю собственные проекты. Мне интересно не только собирать внешний
                         вид страницы, но и разбираться, что происходит после действий пользователя и как интерфейс
                         связан с серверной частью. Перед тем как писать код, стараюсь разложить задачу на шаги; если
@@ -150,26 +151,26 @@
                         </div>
                         <div class="journey-path">
                             <button type="button" class="path-card now" aria-pressed="true" data-value="now">
-                                <span class="path-card__dot active"></span>
+                                <span class="path-card__dot active" data-value="now"></span>
                                 <span class="path-card__subheading">Сейчас</span>
                                 <span class="path-card__number">01</span>
                             </button>
                             <button type="button" class="path-card practice" aria-pressed="false" data-value="practice">
-                                <span class="path-card__dot"></span>
+                                <span class="path-card__dot" data-value="practice"></span>
                                 <span class="path-card__subheading">Практика</span>
                                 <span class="path-card__number">02</span>
                             </button>
                             <button type="button" class="path-card perspective" aria-pressed="false"
                                 data-value="perspective">
-                                <span class="path-card__dot"></span>
+                                <span class="path-card__dot" data-value="perspective"></span>
                                 <span class="path-card__subheading">Дальше</span>
                                 <span class="path-card__number">03</span>
                             </button>
                         </div>
                         <div class="journey-description">
                             <div class="journey-description__info">
-                                <p class="description-stage" id="descriptionStage">этап 01</p>
-                                <h3 class="description-head" id="descriptionHead">Сейчас</h3>
+                                <p class="description-stage">этап <span id="descriptionStage">1</span></p>
+                                <h2 class="description-head"><span id="descriptionHead">Сейчас</span></h2>
                                 <p class="description-subheading" id="descriptionSubheading">
                                     Изучаю вёрстку, интерфейсы и основы серверной разработки.
                                     Новые знания стараюсь сразу закреплять в собственных учебных проектах, чтобы
@@ -189,7 +190,7 @@
             <div class="about-cards">
                 <article class="about-card">
                     <p class="about-card__superheading">A / 01</p>
-                    <h3 class="about-card__head">Как я думаю</h3>
+                    <h3 class="about-card__head">Как я думаю.</h3>
                     <p class="about-card__description">
                         Сначала раскладываю задачу на шаги и продумываю, что должно происходить. Если встречаю
                         незнакомое — изучаю нужную информацию, а потом пробую применить её в коде.
@@ -197,7 +198,7 @@
                 </article>
                 <article class="about-card">
                     <p class="about-card__superheading">A / 02</p>
-                    <h3 class="about-card__head">Что мне интересно</h3>
+                    <h3 class="about-card__head">Что мне интересно.</h3>
                     <p class="about-card__description">
                         Выразительные дизайны, движение и интерактивные элементы. Ещё хочу глубже разобраться, как
                         видимая часть сайта связана с серверной логикой.
@@ -205,7 +206,7 @@
                 </article>
                 <article class="about-card">
                     <p class="about-card__superheading">A / 03</p>
-                    <h3 class="about-card__head">Что для меня важно</h3>
+                    <h3 class="about-card__head">Что для меня важно.</h3>
                     <p class="about-card__description">
                         Понимать, как устроен сайт целиком, писать читаемый код и создавать интерфейсы, которыми удобно
                         пользоваться и которые нравятся мне самому.
@@ -214,9 +215,154 @@
             </div>
         </div>
     </section>
-    <section id="stack">
+    <section id="stack" class="section--dark">
         <div class="container">
-
+            <div class="stack-grid">
+                <div class="stack-cards">
+                    <div class="stack-cards__head">
+                        <p>ИНСТРУМЕНТЫ / FRONTEND · BACKEND · DATA</p>
+                        <p>01—08</p>
+                    </div>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">01</span>
+                            <span class="stack-card__name">html</span>
+                            <span class="stack-card__status">практикую</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Собираю смысловую структуру страницы: секции, заголовки, текст, формы и элементы
+                                управления. Стараюсь, чтобы разметка была понятной и логичной.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">02</span>
+                            <span class="stack-card__name">css</span>
+                            <span class="stack-card__status">практикую</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Оформляю интерфейс, работаю с сетками, типографикой и адаптивностью. Пробую делать
+                                страницы удобными и на большом экране, и на телефоне.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">03</span>
+                            <span class="stack-card__name">JavaScript</span>
+                            <span class="stack-card__status">практикую</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Добавляю реакции на действия пользователя и разбираюсь, как управлять состоянием
+                                интерфейса и связывать его с данными.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">04</span>
+                            <span class="stack-card__name">Python</span>
+                            <span class="stack-card__status">практикую</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Изучаю язык как основу для серверной разработки: хочу понимать обработку данных и логику
+                                веб-приложения не только со стороны браузера.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">05</span>
+                            <span class="stack-card__name">Flask</span>
+                            <span class="stack-card__status">практикую / изучаю</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Знакомлюсь с веб-фреймворком Python и тем, как на его основе создавать маршруты и
+                                небольшие серверные приложения.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">06</span>
+                            <span class="stack-card__name">FastAPI</span>
+                            <span class="stack-card__status">практикую / изучаю</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Изучаю создание API — интерфейсов обмена данными, через которые сервер и клиентская
+                                часть могут взаимодействовать.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">07</span>
+                            <span class="stack-card__name">PostgreSQL</span>
+                            <span class="stack-card__status">практикую / изучаю</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Разбираюсь, как хранить данные в реляционной базе: таблицы, связи между ними и запросы к
+                                данным.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="stack-card">
+                        <button class="stack-card__toggle" aria-expanded="false">
+                            <span class="stack-card__number">08</span>
+                            <span class="stack-card__name">Git</span>
+                            <span class="stack-card__status">практикую / изучаю</span>
+                            <span class="stack-card__plus"></span>
+                        </button>
+                        <div class="stack-card__detalies">
+                            <p>
+                                Учусь фиксировать изменения и работать с историей проекта, чтобы сохранять этапы работы
+                                и не терять код.
+                            </p>
+                        </div>
+                    </article>
+                    <div class="stack-cards__footer">
+                        <p>мои текущие направления</p>
+                        <p>открывай строки ↗</p>
+                    </div>
+                </div>
+                <div class="stack-info">
+                    <div class="section-head">
+                        <p class="section-title">02 / инструменты</p>
+                    </div>
+                    <h2>
+                        <span class="hero-title__line">Учусь.</span>
+                        <span class="hero-title__line accent">Пробую.</span>
+                        <span class="hero-title__line">Собираю.</span>
+                    </h2>
+                    <div class="stack-copy">
+                        <p class="subheading">
+                            Мне интересно понимать веб-разработку целиком: как создаётся страница, как интерфейс реагирует
+                            на действия пользователя и как сервер обрабатывает данные. Поэтому я изучаю и frontend, и
+                            backend. В карточках — не заявления об уровне, а направления, которые я сейчас практикую или
+                            осваиваю.
+                        </p>
+                        <p class="stack-sign">
+                        Мой стек растет вместе с проектами
+                        </p>
+                    </div>
+                    <p class="styde__and__practice">изучаю и практикую</p>
+                </div>
+            </div>
         </div>
     </section>
     <section id="projects">
