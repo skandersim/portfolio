@@ -142,8 +142,6 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 
 .hero-grid {display: grid; grid-template-columns: 1.1fr 0.9fr;}
 
-.hero-text p {color: var(--section-text-sub);}
-
 .superheading {text-transform: uppercase; font-family: var(--font-tech); font-weight: 500; display: flex; align-items: center; gap: 10px;}
 
 .superheading::before {content: ""; width: 30px; height: 1px; background-color: var(--section-text-sub);}
@@ -152,7 +150,10 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 
 .hero-title__line.accent {color: transparent; -webkit-text-stroke: 1px var(--section-text-sub);}
 
-.subheading {font-size: 1.09rem; letter-spacing: 1px; font-family: var(--font-main); font-weight: 200; max-width: 430px; line-height: 1.5; margin-top: 40px;}
+.subheading {
+    font-size: 1.2rem; letter-spacing: 1px; font-family: var(--font-main); font-weight: 200; max-width: 500px;
+    line-height: 1.5; margin-top: 40px; color: var(--section-text-muted);
+}
 
 .hero-actions {gap: 30px; display: flex; margin-top: 50px;}
 
@@ -351,8 +352,6 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 .about-title__line {display: block; font-family: var(--font-main); font-size: 5rem; font-weight: 400; letter-spacing: -3px; line-height: 1;}
 .about-title__line.accent {font-style: italic; font-family: var(--font-tech); font-weight: normal;}
 
-.about-subheading {color: var(--section-text-muted); font-family: var(--font-main); max-width: 500px; font-size: 1.2rem; line-height: 1.5;}
-
 .journey {background-color: var(--section-surface); min-height: 500px; border: 1px solid var(--section-border); padding: 20px 25px;}
 
 .journey-head__p {margin: 0; color: var(--section-text-muted); font-family: var(--font-main); text-transform: uppercase; font-size: 0.65rem;}
@@ -379,7 +378,7 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 
 .path-card__subheading {color: var(--section-text); font-weight: 500; font-size: 1rem; font-family: var(--font-tech); margin-top: 10px;}
 
-.path-card__number {color: var(--section-text-sub); font-size: 0.8rem; font-family: var(--font-tech);}
+.path-card__number {color: var(--section-text-sub); font-size: 0.8rem; font-family: var(--font-tech); margin-top: 10px;}
 
 .journey-path::before {
     content: ""; position: absolute; top: 10px; left: 10px;
@@ -429,11 +428,24 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 
 .journey-description__info p, .journey-description__info h3 {margin: 0;}
 
-.description-stage {text-transform: uppercase; font-family: var(--font-main); color: var(--section-text-muted); font-size: .7rem; }
+.description-stage {text-transform: uppercase; font-family: var(--font-main); color: var(--section-text-muted); font-size: .7rem;}
 
+#descriptionStage{display: inline-block;}
+#descriptionStage.stage-enter {animation: slide-in 0.35s ease-out both;}
+
+@keyframes slide-in {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 .description-head {font-family: var(--font-tech); color: var(--section-text); font-size: 2rem; font-weight: 400; margin-top: 15px !important; letter-spacing: -2px;}
 
-.description-subheading {margin-top: 10px !important; color: var(--section-text-sub); font-family: var(--font-main); letter-spacing: .6px; line-height: 1.5;}
+.description-subheading {margin-top: 10px !important; color: var(--section-text-sub); font-family: var(--font-main); letter-spacing: .6px; line-height: 1.5; opacity: .9;}
 
 .journey-footer {margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--section-border); display: flex; justify-content: space-between; align-items: center;}
 
@@ -453,3 +465,48 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 .about-card h3 {margin: 0;}
 
 .about-card__description {color: var(--section-text-sub); font-family: var(--font-main); line-height: 1.6}
+
+#descriptionHead::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.85em;
+    margin-left: 10px;
+    background: currentColor;
+    vertical-align: -0.08em;
+    animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.description-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.35em);
+    animation: word-appear 0.3s ease-out forwards;
+}
+
+@keyframes word-appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* СТЕК */
+
+.stack-grid {display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 150px;}
+
+.stack-info .section-title {color: var(--section-text-sub)};
+
+.stack-copy {position: relative;}
+
+.stack-sign {position: absolute; 
+
+    right: 0;
+    outline: 1px solid red;
+    z-index: 2; width: 100px; font-family: var(--font-tech); color: var(--section-text-muted)}
