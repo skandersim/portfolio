@@ -1,3 +1,5 @@
+import { $, $$ } from './utils.js';
+
 const REPEL_RADIUS = 200;
 const RING_REPEL_RADIUS = 160;
 
@@ -6,7 +8,7 @@ export function initStars() {
     const mouse = {x: -9999, y: -9999};
     const fields = [];
 
-    document.querySelectorAll(".section--dark, .section--light").forEach((section) => {
+    $$('.section--light, .section--dark').forEach((section) => {
         const canvas = document.createElement("canvas");
         canvas.className = "star-field";
         section.prepend(canvas);
@@ -18,8 +20,8 @@ export function initStars() {
             isLight: section.classList.contains("section--light"),
             points: [],
             rings: [],
-            width: 0,
             height: 0,
+            width: 0,
         });
     });
 
@@ -35,7 +37,7 @@ export function initStars() {
                 phase: Math.random() * Math.PI * 2,
             };
         });
-    }
+    };
 
     function createRings(width, height) {
         const base = Math.min(width, height);
@@ -44,7 +46,7 @@ export function initStars() {
             {cx: width * 0.18, cy: height * 0.78, r: base * 0.36},
             {cx: width * 0.5, cy: height * 0.55, r: base * 0.5},
         ];
-        const segments = 180;
+        const segments = 200;
 
         return specs.map((spec) => {
             const ring = [];
@@ -55,9 +57,9 @@ export function initStars() {
                 ring.push({x, y, baseX: x, baseY: y});
             }
             return ring;
-        });
-    }
-
+        });     
+    };
+    
     function resizeField(field) {
         const rect = field.section.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
