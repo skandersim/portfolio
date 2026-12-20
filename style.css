@@ -947,3 +947,15 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 }
 
 .footer__bottom p {margin: 0;}
+
+.section--dark {position: relative; overflow: hidden;}
+
+.star-field {position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;}
+
+.section--dark > .container {position: relative; z-index: 1;}
+
+.section--dark, .section--light {position: relative; overflow: hidden;}
+
+.star-field {position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;}
+
+.section--dark > .container, .section--light > :not(.star-field) {position: relative; z-index: 1;}
