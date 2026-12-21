@@ -7,7 +7,9 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <title>Портфолио | Skandersim</title>
 </head>
 
@@ -59,48 +61,52 @@
                 </div>
                 <div class="hero-visual">
                     <div class="hero__background" aria-hidden="true"></div>
-                    <div class="hero__rear-card" id="rearCard" data-layer="structure">
-                        <p class="hero__card-head">layout / 01 </p>
-                        <div clas="lines">
-                            <span class="rear-card__line"></span>
-                            <span class="rear-card__line"></span>
-                            <span class="rear-card__line"></span>
+                    <div class="rear-card__wrapper">
+                        <div class="hero__rear-card" id="rearCard" data-layer="structure">
+                            <p class="hero__card-head">layout / 01 </p>
+                            <div class="lines">
+                                <span class="rear-card__line"></span>
+                                <span class="rear-card__line"></span>
+                                <span class="rear-card__line"></span>
+                            </div>
                         </div>
                     </div>
-                    <div class="front-card" id="frontCard" data-layer="structure">
-                        <div class="front-card__text">
-                            <div class="card-header">
-                                <div class="card__dot">
-                                    <span class="dot"></span>
-                                    <span class="dot"></span>
-                                    <span class="dot"></span>
+                    <div class="front-card__wrapper">
+                        <div class="front-card" id="frontCard" data-layer="structure">
+                            <div class="front-card__text">
+                                <div class="card-header">
+                                    <div class="card__dot">
+                                        <span class="dot"></span>
+                                        <span class="dot"></span>
+                                        <span class="dot"></span>
+                                    </div>
+                                    <p>index.html</p>
                                 </div>
-                                <p>index.html</p>
+                                <p class="hero__card-head" id="heroCardHead">a digital space</p>
+                                <p class="card-title" id="cardTitle">
+                                    <span>Идея</span>
+                                    <span>становится</span>
+                                    <span>интерфейсом.</span>
+                                </p>
+                                <div class="front-card__line">
+                                    <span class="line"></span>
+                                    <span class="line"></span>
+                                </div>
                             </div>
-                            <p class="hero__card-head" id="heroCardHead">a digital space</p>
-                            <p class="card-title" id="cardTitle">
-                                <span>Идея</span>
-                                <span>становится</span>
-                                <span>интерфейсом.</span>
-                            </p>
-                            <div class="front-card__line">
-                                <span class="line"></span>
-                                <span class="line"></span>
+                            <div class="card-actions">
+                                <button type="button" class="card-btn active" data-value="structure">
+                                    Структура
+                                </button>
+                                <button type="button" class="card-btn" data-value="visual">
+                                    Визуал
+                                </button>
+                                <button type="button" class="card-btn" data-value="logic">
+                                    Логика
+                                </button>
                             </div>
+                            <p class="hero-layer-note" id="heroLayerNote">Собираю каркас страницы: что за чем идёт и как
+                                связано.</p>
                         </div>
-                        <div class="card-actions">
-                            <button type="button" class="card-btn active" data-value="structure">
-                                Структура
-                            </button>
-                            <button type="button" class="card-btn" data-value="visual">
-                                Визуал
-                            </button>
-                            <button type="button" class="card-btn" data-value="logic">
-                                Логика
-                            </button>
-                        </div>
-                        <p class="hero-layer-note" id="heroLayerNote">Собираю каркас страницы: что за чем идёт и как
-                            связано.</p>
                     </div>
                     <div class="card__sign sign">
                         <span>Структура</span>
@@ -565,7 +571,7 @@
             </div>
         </div>
     </section>
-    
+
     <footer class="footer section--dark">
         <div class="container footer__grid">
             <div class="footer__brand">
