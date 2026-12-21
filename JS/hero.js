@@ -4,6 +4,10 @@ export function initHero() {
     const hero = $('#hero');
     if (!hero) return;
 
+    renderTitle();
+    renderSubheading();
+    renderButton();
+
     const frontCard = $('#frontCard'),
         rearCard = $('#rearCard'),
         cardTitle = $('#cardTitle'),
@@ -68,4 +72,34 @@ export function initHero() {
             }
         });
     });
-};
+}
+
+function renderTitle() {
+    $$('.hero-title__line').forEach((line, i) => {
+        line.style.animationDelay = i * 100 + 'ms';
+    });
+}
+
+function renderSubheading() {
+    $$('.subheading').forEach((line) => {
+        const Linelist = line.textContent.trim().split(/\s+/);
+        line.textContent = '';
+        Linelist.forEach((word, i) => {
+            const span = document.createElement('span');
+            const space = document.createTextNode(' ');
+            span.textContent = word;
+            span.classList.add('subheading__word');
+            span.style.animationDelay = `${i * 15}ms`;
+            line.appendChild(span);
+            if (i < Linelist.length - 1) {
+                line.appendChild(space);
+            }
+        });
+    });
+}
+
+function renderButton() {
+    $$('.hero-actions .btn').forEach((btn, i) => {
+        btn.style.animationDelay = Number((500 + i * 35).toFixed(2)) + 'ms';
+    });
+}
