@@ -1,26 +1,29 @@
-import { $, $$ } from './utils.js';
+import { $, $$, revealSequence } from './utils.js';
 
 export function initHero() {
     const hero = $('#hero');
     if (!hero) return;
 
-    renderTitle();
-    renderSubheading();
-    renderButton();
+    revealSequence($$('.hero-title__line', hero), 0, 100, 600);
+    revealSequence([$('.rear-card__wrapper', hero), $('.front-card__wrapper', hero)], 0, 120, 600);
+    revealSequence(splitWords($('.subheading', hero)), 250, 15, 400);
+    revealSequence($$('.hero-actions .btn', hero), 600, 60, 600);
+    revealSequence($$('.card__sign', hero), 600, 50, 500);
+    revealSequence($$('.scroll', hero), 800, 0, 600);
 
     const frontCard = $('#frontCard'),
         rearCard = $('#rearCard'),
         cardTitle = $('#cardTitle'),
         heroCardHead = $('#heroCardHead'),
-        titleLines = $$("#cardTitle span", hero),
+        titleLines = $$('#cardTitle span', hero),
         heroLayerNote = $('#heroLayerNote');
 
     const buttons = $$('.card-btn', hero);
-    const linesStructure = ["Порядок", "задаёт", "смысл."];
-    const linesVisual = ["Форма", "поддерживает", "идею."];
-    const linesLogic = ["Действие", "меняет", "интерфейс."];
+    const linesStructure = ['Порядок', 'задаёт', 'смысл.'];
+    const linesVisual = ['Форма', 'поддерживает', 'идею.'];
+    const linesLogic = ['Действие', 'меняет', 'интерфейс.'];
 
-    if (!frontCard || !heroCardHead || !cardTitle || ! heroLayerNote || !buttons.length || !titleLines.length) return;
+    if (!frontCard || !heroCardHead || !cardTitle || !heroLayerNote || !buttons.length || !titleLines.length) return;
 
     buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -74,32 +77,15 @@ export function initHero() {
     });
 }
 
-function renderTitle() {
-    $$('.hero-title__line').forEach((line, i) => {
-        line.style.animationDelay = i * 100 + 'ms';
-    });
-}
-
-function renderSubheading() {
-    $$('.subheading').forEach((line) => {
-        const Linelist = line.textContent.trim().split(/\s+/);
-        line.textContent = '';
-        Linelist.forEach((word, i) => {
-            const span = document.createElement('span');
-            const space = document.createTextNode(' ');
-            span.textContent = word;
-            span.classList.add('subheading__word');
-            span.style.animationDelay = `${i * 15}ms`;
-            line.appendChild(span);
-            if (i < Linelist.length - 1) {
-                line.appendChild(space);
-            }
-        });
-    });
-}
-
-function renderButton() {
-    $$('.hero-actions .btn').forEach((btn, i) => {
-        btn.style.animationDelay = Number((500 + i * 35).toFixed(2)) + 'ms';
+function splitWords(el) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    return words.map((word, i) => {
+        const span = document.createElement('span');
+        span.textContent = word;
+        span.classList.add('subheading__word');
+        el.appendChild(span);
+        if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        return span;
     });
 }
