@@ -46,7 +46,7 @@ export function initStars() {
             {cx: width * 0.18, cy: height * 0.78, r: base * 0.36},
             {cx: width * 0.5, cy: height * 0.55, r: base * 0.5},
         ];
-        const segments = 200;
+        const segments = 2000;
 
         return specs.map((spec) => {
             const ring = [];
