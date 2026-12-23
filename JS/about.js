@@ -1,4 +1,4 @@
-import { $, $$ } from './utils.js';
+import { $, $$, revealSequence } from './utils.js';
 
 let titleAnimationId = 0;
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -47,10 +47,38 @@ function animateWords(element, text) {
     element.replaceChildren(fragment);
 }
 
+function initAboutReveal() {
+    const about = $('#about');
+    if (!about) return;
+
+    const left = [
+        $('.section-title', about),
+        ...$$('.about-title__line', about),
+        ...$$('.subheading', about),
+    ];
+    const right = [
+        ...$$('.journey', about),
+        ...$$('.about-card', about),
+    ];
+
+    [...left, ...right].forEach((el) => el.classList.add('reveal'));
+
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        revealSequence(left, 0, 100, 400, 'slide-left');
+        revealSequence(right, 0, 100, 400, 'slide-right');
+        observer.disconnect();
+    }, { threshold: 0.5 });
+
+    observer.observe(about);
+}
+
 export function initAbout() {
 
     const about = $('#about');
     if (!about) return;
+
+    initAboutReveal()
 
     const descriptionStage = $('#descriptionStage'),
         descriptionHead = $('#descriptionHead'),
