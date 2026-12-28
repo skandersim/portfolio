@@ -115,6 +115,8 @@ export function initProjects() {
     const buttons = $$('.project-arrow');
     if (!buttons.length || !projectsTrack) return;
 
+    initProjectsScroll();
+
     const projectsHTML = projects.map((project, index) => createProjectMarkup(project, index)).join('');
     projectsTrack.innerHTML = projectsHTML;
 
@@ -170,3 +172,27 @@ export function initProjects() {
 
     goToProject(0);
 };
+
+function initProjectsScroll() {
+    const section = $('#projects');
+    const inner = $('.projects__inner');
+
+    if (!section || !inner) return;
+
+    function updateProgress() {
+        const progress = (window.innerHeight - section.getBoundingClientRect().top) / (window.innerHeight * 0.7);
+        const p = Math.min(1, Math.max(0, progress));
+
+        inner.style.setProperty('--p', p * p * (3 - 2 * p));
+    }
+
+    window.addEventListener('scroll', () => {
+        updateProgress();
+    });
+
+    window.addEventListener('resize', () => {
+        updateProgress();
+    });
+
+    updateProgress();
+}
