@@ -684,6 +684,8 @@ header {position: fixed; top: 0; left: 0; right: 0; z-index: 100; background-col
 
 #projects {padding-left: 100px; padding-right: 70px;}
 
+.projects__inner {transform: scale(var(--p)); opacity: var(--p); transition: transform 0.8s, opacity 0.8s;}
+
 .projects__viewport {overflow: hidden; width: 100%}
 
 .projects__track {width: 100%; display: flex; transition: transform 0.5s;}
