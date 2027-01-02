@@ -13,7 +13,7 @@ export function navigation() {
             const activeLink = navLinks.find((link) => link.getAttribute('href') === '#' + entry.target.id);
             if (activeLink) activeLink.classList.add('active');
         })
-    }, {threshold: 0.5})
+    }, { rootMargin: '-45% 0px -45% 0px' })
 
     const navLinks = $$('.navigation a');
     navLinks.forEach((link) => {
