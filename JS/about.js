@@ -68,7 +68,7 @@ function initAboutReveal() {
         revealSequence(left, 0, 100, 400, 'slide-left');
         revealSequence(right, 0, 100, 400, 'slide-right');
         observer.disconnect();
-    }, { threshold: 0.5 });
+    }, { threshold: 0.05 });
 
     observer.observe(about);
 }
