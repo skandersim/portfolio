@@ -119,6 +119,7 @@ export function initProjects() {
 
     const projectsHTML = projects.map((project, index) => createProjectMarkup(project, index)).join('');
     projectsTrack.innerHTML = projectsHTML;
+    initProjectDemos();
 
     const projectSlides = $$('.project-slide');
     const projectsDots = $('#projectsDots');
@@ -195,4 +196,21 @@ function initProjectsScroll() {
     });
 
     updateProgress();
+}
+
+function initProjectDemos() {
+    const DEMO_WIDTH = 768;
+    const smallScreen = window.matchMedia('(max-width: 1024px)');
+
+    const observer = new ResizeObserver((entries) => {
+        entries.forEach(({ target }) => {
+            const width = target.clientWidth;
+            if (!width) return;
+
+            const scale = smallScreen.matches ? Math.min(1, width / DEMO_WIDTH) : 1;
+            target.style.setProperty('--demo-scale', scale);
+        });
+    });
+
+    document.querySelectorAll('.project-preview').forEach((el) => observer.observe(el));
 }
